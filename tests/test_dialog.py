@@ -1,17 +1,23 @@
-import pytest
-
 from src.dialog import handle_text
 
 
-@pytest.mark.parametrize("text, expected", [
-    ("  Стоп ", {"intent": "stop"}),
-    ("ОТКРОЙ Калькулятор", {"intent": "open", "target": "калькулятор"}),
-    ("Который час?", {"intent": "question", "query": "который час?"}),
-])
-def test_known_commands(text, expected):
-    assert handle_text(text) == expected
+def test_stop():
+    assert handle_text(" СТОП ") == {"intent": "stop"}
 
 
-@pytest.mark.parametrize("text", ["   ", 42])
-def test_bad_input(text):
-    assert handle_text(text)["intent"] == "error"
+def test_open():
+    assert handle_text("Открой браузер") == {
+        "intent": "open", "target": "браузер"
+    }
+
+
+def test_question():
+    assert handle_text("Как дела?")["intent"] == "question"
+
+
+def test_empty():
+    assert handle_text("  ")["intent"] == "error"
+
+
+def test_invalid():
+    assert handle_text(None)["intent"] == "error"

@@ -1,6 +1,6 @@
 from xml.etree import ElementTree
 
-from legacy_main import ROOT, run
+from main import ROOT, run
 
 
 def test_demo(tmp_path):
