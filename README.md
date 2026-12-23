@@ -1,30 +1,22 @@
-# William. Анализ журнала команд
+# Голосовой помощник William
 
-Итоговый проект КТ5 по дисциплине «Процессы разработки ПО». Модуль dialog из КТ4 определяет тип команды. Приложение сравнивает время ответа по типам и сохраняет два графика и отчёт. Работает локально без микрофона и подключения к сети.
+Учебный проект по дисциплине «Процессы разработки ПО».
+Автор: Абдуллаев Мухторджон.
 
-## Запуск в Windows
-Скачайте Code → Download ZIP, распакуйте архив. Откройте терминал в папке с main.py. Нужен Python 3.12. Дополнительные пакеты для запуска не требуются.
+- КТ4: модуль `src/dialog.py`, функция `handle_text(text: str) -> dict`, тесты и CI.
+- КТ5: анализ времени ответа по типам команд (отчёт и две диаграммы SVG).
 
-    py main.py
-    start output\time.svg
+## Запуск (Python 3.12)
 
-В PowerShell вместо start можно использовать Invoke-Item. Для Linux и macOS используйте python3 main.py. Файл output/report.txt содержит расчёты и вывод, count.svg показывает частоту, time.svg показывает среднюю задержку. Оба SVG открываются в браузере.
+    python main.py
+    python main.py data/log.csv --out demo
 
-## Свой набор
-
-    py main.py data/commands.csv --out demo
-
-CSV в UTF-8 с заголовком id,command,ms. ID целый положительный, время в целых миллисекундах от нуля. Повторный ID пропускается после первой корректной строки. Учебные времена заданы вручную. В демонстрации из 15 строк остаётся 12, среднее 152,50 мс, минимум 40, максимум 330. Это иллюстрация метода, а не замер производительности устройства.
+Результаты лежат в `output/`: `report.txt`, `count.svg`, `time.svg`.
+CSV содержит столбцы `id,command,ms`. Повторные и неверные строки пропускаются.
+Времена в `data/log.csv` заданы вручную: это пример, а не замер устройства.
 
 ## Проверки
 
-    py -m pip install -r requirements.txt
-    py -m flake8 src tests main.py
-    py -m pytest -q
-
-[Проверки GitHub Actions](https://github.com/day177177-alt/William-KT4/actions) запускаются при push и pull_request. В CI flake8 проверяет src и tests, а pytest запускает также main через сквозной тест.
-
-## Материалы защиты
-[Бэклог](docs/backlog.md) · [Доска](docs/board.md) · [Истории](docs/requirements.md) · [Архитектура](docs/architecture.md) · [Ретроспектива](docs/retro.md)
-
-История разработки: [диалог](https://github.com/day177177-alt/William-KT4/pull/1), [журнал и метрики](https://github.com/day177177-alt/William-KT4/pull/2), [отчёт и проверка](https://github.com/day177177-alt/William-KT4/pull/3). Для ссылок на PR и CI откройте репозиторий на GitHub.
+    pip install -r requirements.txt
+    flake8 src tests main.py
+    python -m pytest
