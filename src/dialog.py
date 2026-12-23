@@ -1,10 +1,17 @@
+"""Модуль диалога William. Автор: Абдуллаев Мухторджон."""
+
+OPEN_PREFIX = "открой "
+STOP_WORD = "стоп"
+
+
 def handle_text(text: str) -> dict:
-    """Determine the intent of a voice command."""
-    if not isinstance(text, str) or not text.strip():
+    """Определяет намерение по тексту голосовой команды."""
+    phrase = text.strip().lower() if isinstance(text, str) else ""
+    if not phrase:
         return {"intent": "error", "message": "Пустая команда"}
-    command = text.strip().lower()
-    if command == "стоп":
+    if phrase == STOP_WORD:
         return {"intent": "stop"}
-    if command.startswith("открой "):
-        return {"intent": "open", "target": command[7:].strip()}
-    return {"intent": "question", "query": command}
+    if phrase.startswith(OPEN_PREFIX):
+        target = phrase[len(OPEN_PREFIX):].strip()
+        return {"intent": "open", "target": target}
+    return {"intent": "question", "query": phrase}
